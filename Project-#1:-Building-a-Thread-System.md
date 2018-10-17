@@ -22,8 +22,32 @@ Our goal is to complete the `nachos.threads` functionality, making sure we addre
 * _A thread must finish executing normally whether or not it is joined_
 
 ### Modifications
+#### _Completed 10/12, commit: [7a85a45](https://goo.gl/F9o7ap)_
+* _NEW `join()` conditions_
+
+* _NEW `join()` lock_
+
+* _NEW `joinQueue`_
 
 ### Pseudocode
+_NEW `join()` conditions_
+* `KThread.join()` will "join" `this` and `current thread` if:
+    * thread is not currently joined (`currentThread != this`)
+    * thread is not finished running (`status != statusFinished`)
+
+_NEW `join()` lock_
+* `bool intStatus` is a `machine.interrupt()` lock
+    * parent thread can only call `join()` on child threads 
+
+_NEW `joinQueue`_
+* stores all valid threads to be joined
+> 
+    /* initialize new queue */
+    private ThreadQueue joinQueue = null;
+    
+    /* wire to `newThreadQueue` class
+     * where transferPriority flag == true */
+    ThreadedKernel.scheduler.newThreadQueue(true)
 
 ### Test Cases
 
