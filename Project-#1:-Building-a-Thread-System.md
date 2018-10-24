@@ -81,6 +81,16 @@ _NEW `joinQueue`_
 
 ### Modifications
 
+#### _HAVE NOT COMPLETED 10/22, commit: [TBA](no link)_
+* _NEW thread management system_
+
+* _NEW `interrupt()` handler: `Alarm` class_
+
+* _NEW `timer().interrupt` callback: `run()`_
+
+* _NEW suspended threads `waitQueue`_
+
+
 ### Pseudocode
 
 ### Test Cases
