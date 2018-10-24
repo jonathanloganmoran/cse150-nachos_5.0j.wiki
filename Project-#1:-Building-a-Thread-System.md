@@ -178,3 +178,20 @@ _NEW `increasePriorty()` and `decreasePriority()` methods (**optional**)_
 
 ### Test Cases
 _Upon completion of this task, modify `nachos.conf` to specify which scheduler class to use (initially `RoundRobinScheduler`, change to `PriorityScheduler`_
+
+## References
+
+#### Task 1
+* _TBA_
+
+#### Task 2
+* _TBA_
+
+#### Task 3
+* _TBA_
+
+#### Task 4 
+* _Ada Style Rendezvous [Paper](https://users.dcc.uchile.cl/~lmateu/pub/mateu-piquer-leon-rendezvous.pdf)_
+
+#### Building a proper design doc
+* _UC Berekeley [Example Design Document](http://inst.eecs.berkeley.edu/~cs162/fa12/Nachos/elevator.html)_
