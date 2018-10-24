@@ -57,11 +57,22 @@ _NEW `joinQueue`_
 
 ### Correctness Constraints
 **Condition variables**
+* _`Condition.java`: must use semaphore implementation_
+* _`Condition2.java`: use condition variables (not semaphores)_
 * _Handle automicity with interrupt enable and disable commands_
 * _Do not use semaphores (locks are OK)_
 * _Additionally, implement `nachos.threads.Condition2` class_
 
 ### Modifications
+#### _Completed 10/24, commit: [TBA](link)_
+* _NEW `sleep()` conditions_
+
+* _NEW `wake()` conditions_
+
+* _NEW `waitQueue`_
+
+* _NEW `wakeAll()` conditions_
+
 
 ### Pseudocode
 
@@ -138,7 +149,6 @@ _NEW `timer().interrupt` callback: `run()`_
 
 ### Correctness Constraints
 **Communicator class**
-* _Use condition variables (not semaphores)_
 * _Must have `void speak(int word)` and `int listen()` methods_
     * _`speak()` atomically waits until `listen()` is called **on same `Communicator` object**_
     * _`listen()` waits until `speak()` is called, then `listen()` returns the word_
