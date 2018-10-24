@@ -50,6 +50,9 @@ _NEW `joinQueue`_
     ThreadedKernel.scheduler.newThreadQueue(true)
 
 ### Test Cases
+`ThreadGrader3.b` succeeds
+`ThreadGrader3.a` FAILS
+
 
 ## Task #2: Implement condition variables (5%)
 
@@ -75,6 +78,36 @@ _NEW `joinQueue`_
 
 
 ### Pseudocode
+_In `Condition2.java`_:
+
+* _NEW `sleep()` conditions_
+>
+    /* disable interrupts using lock */
+
+    /* add current thread to waitQueue */
+
+    /* release lock before going to sleep */
+
+    /* put thread to sleep then restore lock */
+    
+* _NEW `wake()` conditions_
+>
+    /* Disable interrupts */
+
+    /* while waitQueue is not empty */
+
+    /* remove first thread and put on ready queue */
+
+    /* restore lock */
+
+* _NEW `waitQueue`_
+>   
+    /* uses LinkedList to store KThread objects */
+    import java.util.LinkedList;
+    initialize `waitQueue` LinkedList instance
+
+* _NEW `wakeAll()` conditions_
+
 
 ### Test Cases
 
