@@ -93,6 +93,42 @@ _NEW `joinQueue`_
 
 ### Pseudocode
 
+_NEW thread management system_
+* `waitUntil(long x)` triggers a thread suspension with a delay of `x` clock ticks 
+>   
+    /* handle thread suspension request */
+
+    /* store input `x` as `waitTime` */
+
+    /* record `waitStartTime` on callback */
+
+    /* suspend threads that call to waitUntil() */
+
+
+_NEW `interrupt()` handler: `Alarm` class_
+* will pass the thread + `Alarm` instance to the `waitQueue` 
+>   
+    /* call handler to queue thread with `waitUntil()` scheduler */
+
+
+_NEW suspended threads `waitQueue`_
+* place threads into queue and prevent forking
+> 
+    /* check if thread in `waitQueue` is ready to execute */
+
+    /* move ready threads into `readyQueue` */
+
+
+_NEW `timer().interrupt` callback: `run()`_
+* threads will execute when `interrupt` handler is called
+>  
+    /* wire `this.timerInterrupt` to invoke `Interrupt.handler.run()` */
+
+    /* check if thread is ready to execute */
+
+
+
+
 ### Test Cases
 
 ## Task #4: Implement Ada-style rendezvous (20%)
