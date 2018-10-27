@@ -1,5 +1,5 @@
 # Welcome 
-To the `cse150-nachos_5.0j` project wiki! This is a semester-long development project for the `[CSE 150] Operating Systems` Fall '18 course at UC Merced. Please refer to the following project links for more information.
+To the `cse150-nachos_5.0j` `02L-G3` project wiki! This is semester-long `[CSE 150] Operating Systems` development project at UC Merced. Please refer to the following project links for more information.
 
 ## Projects 
 
@@ -8,5 +8,9 @@ Each of the two major implementations are detailed below:
 * [[Project #2: TBA]]
 
 
-Write-ups/design doc put together by [@jonathanloganmoran](github.com/jonathanloganmoran)
+#### Credit
+
+Write-ups + design doc by [@jonathanloganmoran](github.com/jonathanloganmoran) with help from:
+* CSE 150 Prof. Wan Du | *project guidelines*
+* UC Berkeley CS162 [course page](https://cs162.eecs.berkeley.edu) | *additional resources*
 
