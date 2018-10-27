@@ -67,7 +67,7 @@ _NEW `joinQueue`_
 * _Additionally, implement `nachos.threads.Condition2` class_
 
 ### Modifications
-#### _Completed 10/24, commit: [TBA](link)_
+#### _Completed 10/24, commit: [147ad6e](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/1387a198148807e6afc0e6ef36666382e147ad6e)_
 * _NEW `sleep()` conditions_
 
 * _NEW `wake()` conditions_
