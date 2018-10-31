@@ -22,6 +22,11 @@ Our goal is to complete the `nachos.threads` functionality, making sure we addre
 * _A thread must finish executing normally whether or not it is joined_
 
 ### Modifications
+#### _Updated 10/30, [PR #2](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/pull/2)_
+* _NEW `join()` conditions_
+
+* _NEW `finish()` condition_
+
 #### _Completed 10/12, commit: [7a85a45](https://goo.gl/F9o7ap)_
 * _NEW `join()` conditions_
 
@@ -30,6 +35,14 @@ Our goal is to complete the `nachos.threads` functionality, making sure we addre
 * _NEW `joinQueue`_
 
 ### Pseudocode
+_NEW `finish()` condition_
+* init `ThreadQueue thisJoinQueue` pointer
+>   
+    check if remaining threads exist on the `currentThread.joinQueue` instance
+    while remaining threads exist
+       call `ready()` to flag and run remaining threads
+       get next thread
+
 _NEW `join()` conditions_
 * `KThread.join()` will "join" `this` and `current thread` if:
     * thread is not currently joined (`currentThread != this`)
