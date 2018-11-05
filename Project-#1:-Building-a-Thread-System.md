@@ -138,7 +138,7 @@ _In `Condition2.java`_:
 
 ### Modifications
 
-#### _HAVE NOT COMPLETED 10/22, commit: [TBA](no link)_
+#### _HAVE NOT COMPLETED 10/22, commit: [3ab5790](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/3ab579031bacad5952906aeab4c770791a3678e2)_
 * _NEW thread management system_
 
 * _NEW `interrupt()` handler: `Alarm` class_
