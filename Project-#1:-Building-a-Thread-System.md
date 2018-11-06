@@ -270,13 +270,17 @@ _Upon completion of this task, modify `nachos.conf` to specify which scheduler c
 ## References
 
 #### Task 1
-* _TBA_
+* _Laurentian University's [Nachos Phase 1 Hints](http://www.cs.laurentian.ca/kpassi/cosc3407/phase1-code-hints.ppt)_
 
 #### Task 2
-* _TBA_
+* _Intro to Thread Systems in Nachos [Presentation](https://acm.sjtu.edu.cn/w/images/7/7a/Nachos-p1-tlp.pdf)_
+   * references for `Condition` mutex lock behavior
+
+* _P() and V() implementation in Prof. Wan Du's lecture_
 
 #### Task 3
-* _TBA_
+* _UC Berkeley's CS162 Nachos overview [Alarm class](https://people.eecs.berkeley.edu/~kubitron/courses/cs162-F05/Nachos/doc/nachos/threads/Alarm.html)_
+   * very useful for handling `ThreadState` and `compareTo` existing objects/methods <br>
 
 #### Task 4 
 * _Ada Style Rendezvous [Paper](https://users.dcc.uchile.cl/~lmateu/pub/mateu-piquer-leon-rendezvous.pdf)_
