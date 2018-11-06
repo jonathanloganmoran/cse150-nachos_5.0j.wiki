@@ -1,14 +1,14 @@
 We will be implementing a thread system using the partially-incomplete `Nachos5.0j`. <br>
 
 ## Index
-1. [[Task #1: Implement KThread.join() (5%)]]
-2. [[Task #2: Implement condition variables (5%)]]
-3. [[Task #3: Implement Alarm class (10%)]]
-4. [[Task #4: Implement Ada-style rendezvous (20%)]]
-5. [[Task #5: Implement PriorityScheduler class (35%)]]
-6. [[Task #6: Implement Boat class (25%)]]
-7. [[Design Questions]]
-8. [[References]]
+1. [Task #1: Implement KThread.join() (5%)](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231:-Building-a-Thread-System#task-1-implement-kthreadjoin-5)
+2. [Task #2: Implement condition variables (5%)](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231%3A-Building-a-Thread-System/_edit#task-2-implement-condition-variables-5)
+3. [Task #3: Implement Alarm class (10%)](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231%3A-Building-a-Thread-System/_edit#task-3-implement-alarm-class-10)
+4. [Task #4: Implement Ada-style rendezvous (20%)](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231%3A-Building-a-Thread-System/_edit#task-4-implement-ada-style-rendezvous-20)
+5. [Task #5: Implement PriorityScheduler class (35%)](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231%3A-Building-a-Thread-System/_edit#task-5-implement-priorityscheduler-class-35)
+6. [Task #6: Implement Boat class (25%)](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231%3A-Building-a-Thread-System/_edit#task-6-implement-boat-class-25-)
+7. [Design Questions]()
+8. [References](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/wiki/Project-%231%3A-Building-a-Thread-System/_edit#references)
 
 ## Task #1: Implement KThread.join() (5%)
 
