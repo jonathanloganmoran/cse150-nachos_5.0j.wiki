@@ -275,7 +275,7 @@ _Upon completion of this task, modify `nachos.conf` to specify which scheduler c
 
 ### Correctness Constraints
 **Boat class**
-* _Must implement 'begin()', 'AdultItinerary()', and 'ChildItinerary'_
+* _Must implement `begin()`, `AdultItinerary()`, and `ChildItinerary`_
 
 
 ### Modifications
