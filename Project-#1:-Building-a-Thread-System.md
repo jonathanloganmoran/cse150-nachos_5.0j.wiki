@@ -275,11 +275,8 @@ _Upon completion of this task, modify `nachos.conf` to specify which scheduler c
 
 ### Correctness Constraints
 **Boat class**
-* _Use condition variables (not semaphores)_
-* _Must have `void speak(int word)` and `int listen()` methods_
-    * _`speak()` atomically waits until `listen()` is called **on same `Communicator` object**_
-    * _`listen()` waits until `speak()` is called, then `listen()` returns the word_
-* _Implement a zero-length bounded buffer using only **one lock** per `Communicator` object_
+*Must implement 'begin()', 'AdultItinerary()', and 'ChildItinerary'
+
 
 ### Modifications
 _NEW `getPriority()` method_
