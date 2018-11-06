@@ -271,13 +271,21 @@ _Upon completion of this task, modify `nachos.conf` to specify which scheduler c
 
 
 ## Task #6: Implement Boat class (25%) <br>
+_Consider the following scenario from Prof. Wan Du's Project #1 handout_:
+>
+    A number of Hawaiian adults and children are trying to get from Oahu to Molokai. 
+    Unfortunately, they have only one boat which can carry maximally two children or one adult (but not one child and one adult). 
+    The boat can be rowed back to Oahu, but it requires a pilot to do so. 
 
 ### Objectives
-* Implement a way of efficiently transporting all children and adults from Oahu to Molokai using only one boat, and by making a threaded system. Only 2 children can ride the boat at the same time, but only 1 adult can occupy the boat at any given time.
+
+Implement a way of efficiently transporting _all children and adults_ from Oahu to Molokai using only **one boat**, and the threaded system we've implemented in the previous Tasks.
 
 ### Correctness Constraints
 **Boat class**
-* _Must implement `begin()`, `AdultItinerary()`, and `ChildItinerary()`_
+* _Only 1 boat instance can be created_
+* _Only 2 children can ride the boat at the same time_
+* _Only 1 adult can occupy the boat at any given time_
 
 
 ### Modifications
