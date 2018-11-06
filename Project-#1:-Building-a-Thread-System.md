@@ -237,8 +237,82 @@ _NEW `timer().interrupt` callback: `run()`_
 * _Implement a zero-length bounded buffer using only **one lock** per `Communicator` object_
 
 ### Modifications
+#### _Completed 11/4: [TBA](LINK)_
+* _NEW `Condition2` lock instances_
+
+* _UPDATED `Communicator` variables_
+
+* _UPDATED `speakerCount/listenerCount` inner class get/set methods_
+
+#### _Completed 11/2: [TBA](LINK)_
+* _NEW `speaker` and `listener` objects_
+
+* _NEW recorded `word` -> `noise` Integers_
+
+* _NEW `speakerCount` and `listenerCount` semaphores_
+
+#### _Completed 10/31: [TBA](LINK)_
+* _NEW `Communicator` class_
+
+* _NEW `speak(int word)` method_
+
+* _NEW `int listen()` method_
 
 ### Pseudocode
+
+_NEW `Communicator` class_
+>
+    
+    int noise = 0;		// Initialize sound variable to no noise
+    [lock] = new Lock		// Create new lock
+    int speaker			// Create speaker from Condition2
+    int listener		// Create listener from Condition2
+
+_NEW `public void speak(int word)` method_
+>
+    (new Lock).acquire()	// Acquire the lock for the speaker
+    if (other threads speaking) {
+        speaker.sleep();
+    }
+    noise = word;		// Spoken word is the stored int
+    listener.wakeAll()		// Wake all listeners
+    (new Lock).release();	// Release the lock
+
+_NEW `public int listen()` method_
+>
+    Int (listened word);	// Create a variable to hold the spoken word
+    (new Lock).acquire()	// Acquire the lock for the listener
+    if (no speakers talking) {
+        listener.sleep();	// Listeners sleep while no speakers talking
+    }
+    (listened word) = noise;	// Stores the spoken word in the variable
+    noise = 0;			// Removes any spoken word for other listeners
+    speaker.wakeAll()		// Wake all speakers
+    (new Lock).release()	// Release the lock
+    return (listened word);	// Returns the spoken word
+
+
+_UPDATED `Communicator` variables_
+>
+    /* Declare new private int for each counter under public class Communicator(),
+     * increase the count after each lock acquired, decrease before releasing locks */
+
+_NEW `Condition2` lock instances_
+>
+    /* Change from int to private Condition2 listener, speaker so the locks are used
+     * more natively with these functions */
+
+_NEW `noise` Integer_
+>
+    /* Used for functionality in public int listen(). When storing the word, we can use
+     * (listened word) = noise.intValue() to store the spoken word easier */
+
+_UPDATED `speakerCount/listenerCount` inner class get/set methods_
+>
+    /* added public int getSpeakerCount(), getListenerCount(), as well as 
+     * public void setSpeakerCount(), setListenerCount() to increment counters for
+     * speakers and listeners. Removed old int counters */
+
 
 ### Test Cases
 
@@ -346,7 +420,7 @@ _NEW `begin()` method_
 	    update child location
 	}
 	release lock
-}
+    }
 
 ### Test Cases
 _Upon completion of this task, modify `nachos.conf` to specify which scheduler class to use (initially `RoundRobinScheduler`, change to `PriorityScheduler`_
