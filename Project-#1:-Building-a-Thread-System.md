@@ -271,7 +271,7 @@ _Upon completion of this task, modify `nachos.conf` to specify which scheduler c
 ## Task #6: Implement Boat class (25%) <br>
 
 ### Objectives
-* _Implement a way of efficiently transporting children and adults from Oahu to Molokai using only one boat, and by making a threaded system _
+* Implement a way of efficiently transporting all children and adults from Oahu to Molokai using only one boat, and by making a threaded system. Only 2 children can ride the boat at the same time, but only 1 adult can occupy the boat at any given time.
 
 ### Correctness Constraints
 **Boat class**
