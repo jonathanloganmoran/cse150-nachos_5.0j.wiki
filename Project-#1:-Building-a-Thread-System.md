@@ -291,14 +291,62 @@ Implement a way of efficiently transporting _all children and adults_ from Oahu 
 
 
 ### Modifications
-_NEW `begin()` method_
+* _NEW `begin()` method_
 
-_NEW `AdultItinerary()` method_
+* _NEW `AdultItinerary()` method_
 
-_NEW `ChildItinerary()` method_
+* _NEW `ChildItinerary()` method_
 
 
 ### Pseudocode
+
+_NEW `begin()` method_
+>
+    Begin() {
+        while(child > 0)
+	    run new childItinerary
+	    start a new kthred of childItinerary
+	    child--;
+	    childCnt++;
+        }
+        while(adult > 0 ){
+	    run new adultItinerary
+	    start a new kthred of adultItinerary
+	    adult--;
+	    adultCnt++;
+        }
+    }
+
+* _NEW `ChildItinerary()` method_
+>
+    childItinerary(){
+	acquire lock
+	if(location = Oahu){
+		if(adults = 0 && children = 1){
+			child row(pilot) to Molokai     //should be last condition
+			update Child Location           //This would be childOahu ChildMolokai and depending if child rows -> boatLocatiom		
+		}
+                else if(children > 1){                  // more than 1 child in Oahu
+			if(numPassenger = 1) {	
+				child rides to Molokai
+				update Child Location
+                        }
+			else if(numPassenger = 2) {
+				child rows to Molokai
+				update Child Location
+                        }
+		}
+	}
+        else{                                          // child is in Molokai
+	    while(boat not in Molokai) {
+	        sleep child lock		
+            }
+	                                              // once boat in Molokai
+	    Child row to Molokai
+	    update child location
+	}
+	release lock
+}
 
 ### Test Cases
 _Upon completion of this task, modify `nachos.conf` to specify which scheduler class to use (initially `RoundRobinScheduler`, change to `PriorityScheduler`_
