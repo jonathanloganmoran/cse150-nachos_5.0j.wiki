@@ -428,6 +428,18 @@ _NEW `begin()` method_
 ### Test Cases
 _Upon completion of this task, modify `nachos.conf` to specify which scheduler class to use (initially `RoundRobinScheduler`, change to `PriorityScheduler`_
 
+## Design Questions
+
+#### _Why is it fortunate that we did not ask you to implement priority donation for semaphores?_
+
+Because we can track if a lock `isHeldByCurrentThread()`, we can also determine when a *priority donation* is necessary. If we had to use a semaphore approach, we would *not* be able to donate priority for non-binary semaphores. Instead, we would have to store each "acquired" semaphore *and* thread instance in a queue. We would also have to check if any thread needs to be re-ordered by priority, and determine which threads would have the "lowest" priority, needing to be donated to.
+
+#### _A student proposes to solve the boats problem by use of a counter, AdultsOnOahu. Since this number isn't known initially, it will be started at zero, and incremented by each adult thread before they do anything else. Is this solution likely to work? Why or why not?_
+
+A counting semaphore for Adults is not necessary, because there must be `*only one adult* transporting all children from the boat to island. A boat *must* have an adult, and an adult *cannot leave the children*. Therefore, a counting semaphore would not ensure that the above conditions hold.
+
+
+
 ## References
 
 #### Task 1
