@@ -137,18 +137,38 @@ _In `Condition2.java`_:
 * _A thread calls `waitUntil` to suspend its own execution until `t= t0 + x`_
 
 ### Modifications
+#### _Completed 11/4: [31a1396](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/7a85a4552b279d9184839b4aa7b11bb4c31a1396)_
+* _NEW thread state queue_
 
-#### _HAVE NOT COMPLETED 10/22, commit: [3ab5790](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/3ab579031bacad5952906aeab4c770791a3678e2)_
+* _NEW AlarmThread container class_
+
+
+#### _Completed 10/24: [3ab5790](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/3ab579031bacad5952906aeab4c770791a3678e2)_
 * _NEW thread management system_
 
 * _NEW `interrupt()` handler: `Alarm` class_
 
-* _NEW `timer().interrupt` callback: `run()`_
+* _NEW `timer().interrupt` callback_
 
-* _NEW suspended threads `waitQueue`_
+* _NEW suspended threads `waitingQueue`_
 
 
 ### Pseudocode
+* _NEW thread state queue_
+>
+    /* init new LinkedList to store AlarmThread instances */
+
+* _NEW AlarmThread container class_
+>
+    /* create an AlarmThread container class {
+     *   init AlarmThread constructor with KThread and long instances
+     *
+     *   extend the Long compareTo method     // allocate priority with sleepUntil
+     *     return Long(this thread's due time ?= alarmThread's due time) {
+     *       > if due time (this > alarmThread) { due before, put front }
+     *       > if due time (this < alarmThread) { due after, put back   }
+     *   
+     */
 
 _NEW thread management system_
 * `waitUntil(long x)` triggers a thread suspension with a delay of `x` clock ticks 
@@ -162,18 +182,25 @@ _NEW thread management system_
     /* suspend threads that call to waitUntil() */
 
 
-_NEW `interrupt()` handler: `Alarm` class_
-* will pass the thread + `Alarm` instance to the `waitQueue` 
+_NEW `timerInterrupt()` handler: `Alarm` class_
+* will move the a `AlarmThread` instance on `waitingQueue` to `ready()`
 >   
-    /* call handler to queue thread with `waitUntil()` scheduler */
+    /* disable interrupts */
+
+    /* while (waitingQueue is not empty && nextThread is due) {
+     *     pull AlarmThread off waitingQueue
+     *     flag thread as ready()
+     */
+
+    /* restore interrupts */ 
 
 
-_NEW suspended threads `waitQueue`_
+_NEW suspended threads `waitingQueue`_
 * place threads into queue and prevent forking
 > 
-    /* check if thread in `waitQueue` is ready to execute */
+    /* check if AlarmThread in `waitingQueue` is ready to execute */
 
-    /* move ready threads into `readyQueue` */
+    /* flag ready threads into `readyQueue` */
 
 
 _NEW `timer().interrupt` callback: `run()`_
@@ -184,9 +211,14 @@ _NEW `timer().interrupt` callback: `run()`_
     /* check if thread is ready to execute */
 
 
-
-
 ### Test Cases
+ * `ThreadGrader4.a` SUCCEEDS: tests `waitUntil(long x)` to ensure it waits at least min amount of time <br>
+  -> thread will `sleepUntil` `now + x` <br>
+  -> threads pulled off queue every `500 ticks`
+
+ * `ThreadGrader4.b` FAILS: tests whether `waitUntil(long x)` actually wakes up at *correct time* <br>
+  -> `ThreadState` needs `effectivePriority` assignment <br>
+  -> threads will be reordered on cache miss
 
 ## Task #4: Implement Ada-style rendezvous (20%)
 
