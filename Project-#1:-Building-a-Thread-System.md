@@ -6,7 +6,7 @@ We will be implementing a thread system using the partially-incomplete `Nachos5.
 3. [[Task #3: Implement Alarm class (10%)]]
 4. [[Task #4: Implement Ada-style rendezvous (20%)]]
 5. [[Task #5: Implement PriorityScheduler class (35%)]]
-6. [[Task #6: Implement Boat.begin() class (25%)]]
+6. [[Task #6: Implement Boat class (25%)]]
 7. [[Design Questions]]
 8. [[References]]
 
@@ -239,6 +239,36 @@ _NEW `timer().interrupt` callback: `run()`_
 ### Test Cases
 
 ## Task #5: Implement PriorityScheduler class (35%)
+_Priority scheduling is a key building block in real-time systems_ <br>
+
+### Objectives
+* _Synchronous send and receive of one-word messages_
+
+### Correctness Constraints
+**PriorityScheduler class**
+* _Use condition variables (not semaphores)_
+* _Must have `void speak(int word)` and `int listen()` methods_
+    * _`speak()` atomically waits until `listen()` is called **on same `Communicator` object**_
+    * _`listen()` waits until `speak()` is called, then `listen()` returns the word_
+* _Implement a zero-length bounded buffer using only **one lock** per `Communicator` object_
+
+### Modifications
+_NEW `getPriority()` method_
+
+_NEW `getEffectivePriority()` method_
+
+_NEW `setPriority()` method_
+
+_NEW `increasePriorty()` and `decreasePriority()` methods (**optional**)_
+
+
+### Pseudocode
+
+### Test Cases
+_Upon completion of this task, modify `nachos.conf` to specify which scheduler class to use (initially `RoundRobinScheduler`, change to `PriorityScheduler`_
+
+
+## Task #6: Implement Boat class (25%)
 _Priority scheduling is a key building block in real-time systems_ <br>
 
 ### Objectives
