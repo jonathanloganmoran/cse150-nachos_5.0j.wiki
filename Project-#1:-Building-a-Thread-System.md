@@ -63,8 +63,8 @@ _NEW `joinQueue`_
     ThreadedKernel.scheduler.newThreadQueue(true)
 
 ### Test Cases
-`ThreadGrader3.b` succeeds
-`ThreadGrader3.a` FAILS
+`ThreadGrader3.b` succeeds: _Tries a join on thread x before x actually runs_ <br>
+`ThreadGrader3.a` succeeds _Tries a join on thread x after x has completed_
 
 
 ## Task #2: Implement condition variables (5%)
@@ -123,6 +123,8 @@ _In `Condition2.java`_:
 
 
 ### Test Cases
+`ThreadGrader1.a` succeeds: _Tests your condition variables using a few threads _ <br>
+`ThreadGrader1.b` succeeds: _Tests your condition variables using many threads_
 
 ## Task #3: Implement Alarm class (10%)
 
@@ -140,7 +142,7 @@ _In `Condition2.java`_:
 #### _Completed 11/4: [31a1396](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/7a85a4552b279d9184839b4aa7b11bb4c31a1396)_
 * _NEW thread state queue_
 
-* _NEW AlarmThread container class_
+* _NEW `AlarmThread` container class_
 
 
 #### _Completed 10/24: [3ab5790](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/3ab579031bacad5952906aeab4c770791a3678e2)_
