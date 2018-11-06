@@ -237,21 +237,21 @@ _NEW `timer().interrupt` callback: `run()`_
 * _Implement a zero-length bounded buffer using only **one lock** per `Communicator` object_
 
 ### Modifications
-#### _Completed 11/4: [TBA](LINK)_
+#### _Completed 11/4: [ff86695](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/ff86695007fd3a35b67d5d6de7baad304437e504)_
 * _NEW `Condition2` lock instances_
 
 * _UPDATED `Communicator` variables_
 
 * _UPDATED `speakerCount/listenerCount` inner class get/set methods_
 
-#### _Completed 11/2: [TBA](LINK)_
+#### _Completed 11/2: [d6534e7](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/d6534e76f7651a63c3365b2664dcbc1d878df2f3)_
 * _NEW `speaker` and `listener` objects_
 
 * _NEW recorded `word` -> `noise` Integers_
 
 * _NEW `speakerCount` and `listenerCount` semaphores_
 
-#### _Completed 10/31: [TBA](LINK)_
+#### _Completed 10/31: [0429b4d](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/0429b4dbfa033f51977a28fe5de8566f8aa77657)_
 * _NEW `Communicator` class_
 
 * _NEW `speak(int word)` method_
@@ -331,6 +331,7 @@ _Priority scheduling is a key building block in real-time systems_ <br>
 * _Implement a zero-length bounded buffer using only **one lock** per `Communicator` object_
 
 ### Modifications
+#### _Started 11/2: [e4a50a0](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/e4a50a06962fdcf855c6e264f7fb19b19b3be642)_
 _NEW `getPriority()` method_
 
 _NEW `getEffectivePriority()` method_
@@ -365,10 +366,12 @@ Implement a way of efficiently transporting _all children and adults_ from Oahu 
 
 
 ### Modifications
+#### _Completed 11/5: [ff86695](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/ff86695007fd3a35b67d5d6de7baad304437e504)_
 * _NEW `begin()` method_
 
 * _NEW `AdultItinerary()` method_
 
+#### _Started 11/2: [5f5320c](https://github.com/jonathanloganmoran/cse150-nachos_5.0j/commit/5f5320c0f5f9df71f9f29776787274080d996f80)_
 * _NEW `ChildItinerary()` method_
 
 
