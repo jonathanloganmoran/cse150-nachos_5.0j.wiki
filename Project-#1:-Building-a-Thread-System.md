@@ -268,14 +268,13 @@ _NEW `increasePriorty()` and `decreasePriority()` methods (**optional**)_
 _Upon completion of this task, modify `nachos.conf` to specify which scheduler class to use (initially `RoundRobinScheduler`, change to `PriorityScheduler`_
 
 
-## Task #6: Implement Boat class (25%)
-_Priority scheduling is a key building block in real-time systems_ <br>
+## Task #6: Implement Boat class (25%) <br>
 
 ### Objectives
-* _Synchronous send and receive of one-word messages_
+* _Implement a way of efficiently transporting children and adults from Oahu to Molokai using only one boat, and by making a threaded system _
 
 ### Correctness Constraints
-**PriorityScheduler class**
+**Boat class**
 * _Use condition variables (not semaphores)_
 * _Must have `void speak(int word)` and `int listen()` methods_
     * _`speak()` atomically waits until `listen()` is called **on same `Communicator` object**_
