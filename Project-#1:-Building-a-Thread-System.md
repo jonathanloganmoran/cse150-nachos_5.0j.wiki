@@ -227,6 +227,8 @@ _NEW `timer().interrupt` callback: `run()`_
 
 ### Correctness Constraints
 **Communicator class**
+* Allows the exchange of 32-bit messages between threads
+* Allows for multiple "speaker" and "listener" threads, but not at the same time
 * _Must have `void speak(int word)` and `int listen()` methods_
     * _`speak()` atomically waits until `listen()` is called **on same `Communicator` object**_
     * _`listen()` waits until `speak()` is called, then `listen()` returns the word_
